@@ -1,7 +1,16 @@
 # The basics :
 
-_. JavaScript only truly provides dynamic typing - running the code to see what happens._
+**Normally** code is parsed by compiler into AST(abstract syntaxt tree) which is then , complied into byte-code and then is evaluted by runtime.
+**in TypeScript** code is complied into AST by TSC(the TypeScript compiler),then is typeChecked by tsc,then compiled into JavaScript , so when _TSC_ is complied into js , _the engine(compiler+runtime) wont look at the types and they are only used for typeChecking and won't affect the generated output_
+_. JavaScript only truly provides dynamic type binding - running the code to see what happens._
 **The alternative is to use a static type system**to make predictions about what the code is expected to do before it runs.
+
+<script>
+    // Annotations :
+    const a : string = 'hello' // a is a string
+    const b : number = 124     // b is a number
+    const c : booolean[] = [true,false,true]  // c is an arrey of booleans
+</script>
 
 ## static type-checking :
 
@@ -19,7 +28,7 @@ An editor that supports TypeScript can deliver _“quick fixes”_ to automatica
 
 ## tsc(the TypeScript compiler)
 
-u write `TypeScript` in a `ts` file then run command `tsc fileName.ts` and it shits out a js file with clean written js inside it
+u write `TypeScript` in a `ts` file then run command `tsc fileName.ts` and it shits out a js file with cleanly written js inside it
 
 ## Emitting with errors
 
@@ -47,7 +56,7 @@ in ur `ts` file if u write :
     }
 </script>
 
-the out-put in the js file would be :
+the output in the js file would be :
 
 <script>
     function greet(person){
@@ -66,3 +75,22 @@ Turning on the **noImplicitAny** flag will issue an error on any variables whose
 ## strictNullChecks
 
 The **strictNullChecks** flag makes handling null and undefined more explicit, and spares us from worrying about whether we forgot to handle null and undefined.
+
+# Ts Configuration file =>
+
+<script>
+    {
+}
+"compilerOptions": {
+"lib": ["es2015"], // which API ur using
+"module": "commonjs", // which module should tsc complie to 
+"outDir": "dist",  // which folder should tsc put ur js generated code in
+"sourceMap": true, 
+"strict": true, // be as strict as possible in typechecking
+"target": "es2015" // which js version should tsc complile to
+},
+"include": [ 
+    //which folder should Tsc look for ur ts files
+"src"
+]
+<script/>
