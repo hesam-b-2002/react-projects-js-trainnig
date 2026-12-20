@@ -17,8 +17,8 @@ function bluhBluh(){
 
 >     if we declere a function like this we can assign it to any varible
 
-let someVarible = bulhBluh() 
-//=> invokation :   
+let someVarible = bulhBluh()
+//=> invokation :
 >                   someVarible()
 self invocationg function --- >
 
@@ -69,7 +69,7 @@ arrow functions --- >
 >         if their body is a single return statement , and a single arg  u can omit everything
 
                 let arrowFunctoins =  arg  =>  arg
-                // they also omit the return keyword 
+                // they also omit the return keyword
 
 >         which means u can do shit like this
 
@@ -185,7 +185,7 @@ recursive function ---- >
 
 >      the condition to invoke the function in itself is called recursive case
 >      the condition to get out of infinite invocation  is base case
->      recursive function bodies should move toward stopping it 
+>      recursive function bodies should move toward stopping it
 
 
 methods ---- >
@@ -336,7 +336,7 @@ functions are not syntaxt bullshit , they are values :
 
 closures ---- >
     scope === visability / accessbility
-    closure === A function together with the variables from the scope in which it was created inside of 
+    closure === A function together with the variables from the scope in which it was created inside of
 
 >       variable defined inside a function are not accessable outside the function
 
@@ -426,7 +426,7 @@ closures ---- >
                 return ++count // => returnes count = 1
             }())
 >           no matter how many time i invoke this , the count is always gonna be 1 ,
->           bc count dies when function runs once and if u call it again its gonna 
+>           bc count dies when function runs once and if u call it again its gonna
 >           define this var and kill it agian when its finished ...
 
 >           now this shit is fucking magic --->
@@ -442,7 +442,7 @@ closures ---- >
             }())
 
             let add = counter(); // now the return value of the outer funtion is assigned to add var
-            add() //=> 0 
+            add() //=> 0
             add() //=> 1
             add() //=> 2
             add() //=> 3
@@ -464,8 +464,8 @@ let object_retuner = function(){
 >           lets assign and invoke it :
 
             let a = object_returner() , let b = object_retuner()
-            // now they both create a scope and  access the private property 
-            a.set() / a.get()  and b.set() / b.get() // although a and b invoke the same function 
+            // now they both create a scope and  access the private property
+            a.set() / a.get()  and b.set() / b.get() // although a and b invoke the same function
             //since they are defined with let keyword and each have their own block scope
 
 
@@ -538,7 +538,7 @@ call() --->
 
         function.call(object)
 
->       the invocation context of the function becomes the argument to the call methode
+>       the invocation context of the function(this) becomes the argument to the call methode
 
         function(){ this === object } // => true
 
@@ -569,10 +569,10 @@ functional programing ideas --->
 Processing Arrays with Functions --->
 
 
->           internal iteration :    
+>           internal iteration :
 >                     arr.map(...)
 
->           external iteration : 
+>           external iteration :
 >                     for( i in arr )
 
 >           before moving on let me show u somthing cool
@@ -581,27 +581,27 @@ Processing Arrays with Functions --->
 
 >           which means u can define the callBack beforehand and just pass it to methode like :
 
-            function callBack( value , index , arrey ){  return value , index , arrey  }; 
+            function callBack( value , index , arrey ){  return value , index , arrey  };
 
-            arrey.methode(callBack) // and this works 
+            arrey.methode(callBack) // and this works
 
 
->            so insted of using arrey.methode() , we can write the functional version of it : 
+>            so insted of using arrey.methode() , we can write the functional version of it :
 
 
             function reduce( arrey , callBack_Function ){
-                return arrey.reduce( callBack_Function ) // here reduce is standard arrey methode  
+                return arrey.reduce( callBack_Function ) // here reduce is standard arrey methode
             }
 
-// if we combine this with ...rest operator we can pass infinit amount of callBack functions 
+// if we combine this with ...rest operator we can pass infinit amount of callBack functions
 
 
             function reduce(arrey , ...shit_Ton_Of_CallBcaks){
-                
+
                 return arrey.reduce(...shit_Ton_Of_CallBcaks)
             }
 
-// so somehow , this is completly legal in js => 
+// so somehow , this is completly legal in js =>
 
       let arr = [1, 1, 9, 10, 10, 1];
   function reduce(arrey, callBack) {
@@ -621,25 +621,25 @@ Processing Arrays with Functions --->
     ) / arr.length,
   );
 
-  //im not gonna write any discription , the main idea is passing a function invocation to another 
+  //im not gonna write any discription , the main idea is passing a function invocation to another
 
-  //then there are gonna resolve themselves and suck each orhers dicks 
+  //then there are gonna resolve themselves and suck each orhers dicks
 
   //goodluck future me
 
 
-  
-   
-                
+
+
+
 Higher-Order Functions --- >
 >           higher order functions are functions that operate on funtions and return a new one
-// i've worked on them before , the idea is u can use apply() , call() methodes writing them 
+// i've worked on them before , the idea is u can use apply() , call() methodes writing them
 
 
 Partial Application  (half_chub application)--->
 >           partial application is 'argument fuckery'
->           the main idea of partial application is u have a value that u use the shit out of in ur app 
->           and u have a a varible that is dynamic and can be changed or in unknown  
+>           the main idea of partial application is u have a value that u use the shit out of in ur app
+>           and u have a a varible that is dynamic and can be changed or in unknown
 >           so u call ur hof function with the value u alredy have then complete the invication with the dynamic varible
 //the pattern :
 
@@ -652,7 +652,7 @@ Partial Application  (half_chub application)--->
             }
         }
 
-//invocation : 
+//invocation :
         let invoke = halfChub((x)=>x , always here value)
         invoke( interchangeable value)
 
@@ -662,7 +662,7 @@ Partial Application  (half_chub application)--->
 
 Memoization --->
 >       time and memmory are important in js bluh bluh bluh ...
->       to save time and avoid redundant computation 
+>       to save time and avoid redundant computation
 >       the function must be pure :
 // >           'It minds its own business. It does not change any objects or variables that existed before it was called.'
 
@@ -677,11 +677,11 @@ Memoization --->
                 //check if the asked output for the in put exists
                 if(args.toString() in cache){
                     return cache[`args`]
-                    // return the memoized result 
+                    // return the memoized result
                 }
-                //if not : 
+                //if not :
                 let result = fn.apply(this,...args)
-                // let fn do its thing 
+                // let fn do its thing
                 cache[`args`].set(result ) || cache[`args`] = result
                 //then cach the result fo later use
                 return result;

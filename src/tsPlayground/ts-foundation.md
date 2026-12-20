@@ -1,9 +1,9 @@
 # The basics :
 
-**Normally** code is parsed by compiler into AST(abstract syntaxt tree) which is then , complied into byte-code and then is evaluted by runtime.
-**in TypeScript** code is complied into AST by TSC(the TypeScript compiler),then is typeChecked by tsc,then compiled into JavaScript , so when _TSC_ is complied into js , _the engine(compiler+runtime) wont look at the types and they are only used for typeChecking and won't affect the generated output_
+**Normally** code is parsed by compiler into AST(abstract syntaxt tree) which is then , compiled into byte-code and then is evaluted by runtime.
+**in TypeScript** code is complied into AST by TSC(the TypeScript compiler),then is typeChecked by tsc,then ts emits JavaScript , so when _TSC_ is complied into js , _the engine(compiler+runtime) wont look at the types and they are only used for typeChecking and won't affect the generated output_
 _. JavaScript only truly provides dynamic type binding - running the code to see what happens._
-**The alternative is to use a static type system**to make predictions about what the code is expected to do before it runs.
+**The alternative is to use a static type system** to make predictions about what the code is expected to do before it runs.
 
 <script>
     // Annotations :

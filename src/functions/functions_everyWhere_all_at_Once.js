@@ -4,25 +4,25 @@ export const Functoins_what_do_they_know_do_they_know_things_lets_find_out =
   () => {
     function myFilter(arr, predict) {
       let i = 0,
-        resultultArrey = [],
+        cascheultArrey = [],
         j = 0;
       while (i < arr.length) {
         let verdict = predict(arr[i]);
         if (verdict === true) {
-          resultultArrey[j++] = arr[i];
+          cascheultArrey[j++] = arr[i];
         }
         i++;
       }
-      return resultultArrey;
+      return cascheultArrey;
     }
     function myMap(arr, callBack) {
       let i = 0,
-        resultultArrey = [];
+        cascheultArrey = [];
       while (i < arr.length) {
-        resultultArrey[i] = callBack(arr[i]);
+        cascheultArrey[i] = callBack(arr[i]);
         i++;
       }
-      return resultultArrey;
+      return cascheultArrey;
     }
     // *my reducer
 
@@ -50,8 +50,8 @@ export const Functoins_what_do_they_know_do_they_know_things_lets_find_out =
     }
     function negate(f) {
       return function (...args) {
-        let result = f.call(this, ...args);
-        return !result;
+        let casche = f.call(this, ...args);
+        return !casche;
       };
     }
     function compose(f, g) {
@@ -61,16 +61,16 @@ export const Functoins_what_do_they_know_do_they_know_things_lets_find_out =
     }
     function findFirst(arr, predict) {
       let i = 0,
-        result = false;
+        casche = false;
       while (i < arr.length) {
         if (predict(arr[i]) === true) {
-          result = true;
+          casche = true;
           return;
         }
         i++;
       }
 
-      return result;
+      return casche;
     }
     function makeMultiplier(fn) {
       return function (...args) {
@@ -78,11 +78,11 @@ export const Functoins_what_do_they_know_do_they_know_things_lets_find_out =
       };
     }
     function myMap(arr, callBack) {
-      let resultArr = [];
+      let cascheArr = [];
       for (let i = 0; i < arr.length; i++) {
-        resultArr[i] = callBack(arr[i], i, arr);
+        cascheArr[i] = callBack(arr[i], i, arr);
       }
-      return resultArr;
+      return cascheArr;
     }
     function wrapper(fn) {
       return function (...args) {
@@ -105,9 +105,9 @@ export const Functoins_what_do_they_know_do_they_know_things_lets_find_out =
           return cache.get(args.toString());
         }
         let key = args.toString();
-        let result = fn.call(this, ...args);
-        cache.set(key, result);
-        return result;
+        let casche = fn.call(this, ...args);
+        cache.set(key, casche);
+        return casche;
       };
     }
     function add(arg0) {
@@ -156,3 +156,18 @@ export const Functoins_what_do_they_know_do_they_know_things_lets_find_out =
 ` Logger`;
 `Trace Method`;
 `Call Counter`;
+function composetion(fn1, fn2) {
+  return function (...args) {
+    return fn2.call(this, fn1.call(this, ...args));
+  };
+}
+function longestOf(params) {
+  return params.reduce((largest, current) =>
+    current.length > largest.length ? current : largest,
+  );
+}
+console.log(
+  longestOf(["a", "abc"]),
+  longestOf([[1], [1, 2]]),
+  longestOf(["a", [1, 2]]),
+);
