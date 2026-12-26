@@ -267,7 +267,7 @@ longestOf([1, 2]); // must error , 1 ,2 dont have length property
 
 // write a overload signature that takes one argument , we call end point ,
 // this parameter is mandetory ,function iterates untill the end
-// second parameter is optional and if passed in invocation , function returns the range between them
+// second parameter is optional and if passed in covarianceocation , function returns the range between them
 type Shape =
   | { kind: "circle"; radius: number }
   | { kind: "rect"; width: number; height: number }
@@ -456,3 +456,132 @@ piper(
   (s: string) => s.length,
   (n) => n.toUpperCase(),
 ); // must error
+type existinUser = {
+  id: string | number;
+  name: string;
+};
+
+const user: existinUser = {
+  id: 1,
+  name: `mar`,
+};
+
+let deleteUser: (param: { id?: number | string; name: string }) => void = (
+  param,
+) => {
+  delete param.id;
+};
+
+deleteUser(user);
+
+// type of param is {id : number | string | undefined , name : string}
+// type of user we pass to this function is {id:number , name : string}
+// user's type is a subtype of params's type so ts lets it fly
+// the problem is user after having it's id deleted is {name:string}
+// but ts still considers {id:number | string  , name:String}
+// so this compiles , but if u want to read id at runtime it throws
+// subtype <:
+// supertype >:
+type source = {
+  (this: `a`, param1: `a`, param2: 1, param3: true): string[];
+};
+
+type target = {
+  (this: string, param1: string, param2: number, param3: boolean): [`b`];
+};
+declare let fA: source;
+declare let fB: target;
+
+fA = fB; // OK: type target <: type source, so fB fits into fA
+
+//Covariance:
+type covariance<T> = () => T;
+
+declare let source: covariance<target>;
+declare let target: covariance<source>;
+
+source = target; // ERROR: right's return (type source) must be <: left's return (type target), but target <: source
+target = source; // OK: right's return (type target) <: left's return (type source)
+//Contravariance
+type contravariance<T> = (param: T) => {};
+
+declare let s: contravariance<source>;
+declare let t: contravariance<target>;
+
+s = t; // ERROR: right's param (type target) must be >: left's param (type source), but target <: source
+t = s; // OK: right's param (type source) >: left's param (type target)
+//Invariance
+type invariance<T> = (param: T) => T;
+
+declare let i1: invariance<source>;
+declare let i2: invariance<target>;
+
+i1 = i2; // ERROR: parameter, right's (target) must be >: left's (source), but target <: source
+i2 = i1; // ERROR: return, right's (source) must be <: left's (target), but target <: source
+//Bivariance (method syntax)
+type bivariance<T> = { m(param: T): void };
+
+declare let b1: bivariance<source>;
+declare let b2: bivariance<target>;
+
+b1 = b2; // OK, but unsafe: parameters are checked in both directions
+b2 = b1; // OK
+type APIResponse = {
+  user: {
+    userId: string;
+    friendList: {
+      count: number;
+      friends: {
+        firstName: string;
+        lastName: string;
+      }[];
+    };
+  };
+};
+type FriendList = keyof APIResponse[`user`]; // user-id ,friendList
+type FriendListKeys = keyof APIResponse[`user`][`friendList`]; // count , friends;
+type Get = {
+  <O extends object, K1 extends keyof O>(o: O, k1: K1): O[K1];
+  <O extends object, K1 extends keyof O, K2 extends keyof O[K1]>(
+    o: O,
+    k1: K1,
+    k2: K2,
+  ): O[K1][K2];
+  <
+    O extends object,
+    K1 extends keyof O,
+    K2 extends keyof O[K1],
+    K3 extends keyof O[K1][K2],
+  >(
+    o: O,
+    k1: K1,
+    k2: K2,
+    k3: K3,
+  ): O[K1][K2][K3];
+};
+type Account = {
+  id: number;
+  isEmployee: boolean;
+  notes: string[];
+};
+// Make all fields optional
+type optionalAcount = {
+  [k in keyof Account]?: Account[k];
+};
+
+// Make all fields nullable
+type nullableAcounts = {
+  [k in keyof Account]: Account[k] | null;
+};
+// Make all fields read-only
+type read_onlyAcount = {
+  readonly [k in keyof Account]: Account[k];
+};
+// Make all fields writable again (equivalent to Account)
+type writeable_onlyAcount = {
+  -readonly [k in keyof Account]: Account[k];
+};
+// Make all fields required again (equivalent to Account)
+type required_Acount = {
+  [k in keyof Account]-?: Account[k];
+};
